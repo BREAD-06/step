@@ -1,35 +1,38 @@
+import java.util.Stack;
+
 class PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        String word = "level";
-        char[] characters = new char[word.length()];
+        // Hardcoded string
+        String word = "madam";
 
-        for (int i = 0; i < word.length(); i++)
-        {
-            characters[i] = word.charAt(i);
+        // Create stack
+        Stack<Character> stack = new Stack<>();
+
+        // Push characters into stack
+        for (int i = 0; i < word.length(); i++) {
+            stack.push(word.charAt(i));
         }
 
-        int start = 0;
-        int end = characters.length - 1;
-        boolean ispalindrome = true;
+        boolean isPalindrome = true;
 
-        while (start < end) {
-            if (characters[start] != characters[end]) {
-                ispalindrome = false;
+        // Pop and compare
+        for (int i = 0; i < word.length(); i++) {
+
+            char poppedChar = stack.pop();
+
+            if (word.charAt(i) != poppedChar) {
+                isPalindrome = false;
                 break;
             }
-
-            start++;
-            end--;
         }
 
-        if (ispalindrome) {
+        // Print result
+        if (isPalindrome) {
             System.out.println("The word \"" + word + "\" is a Palindrome.");
         } else {
             System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
         }
-
-
     }
 }
