@@ -1,14 +1,23 @@
-class PalindromeChecker {
+class UseCase2PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        // Display Application Details
-        System.out.println("=================================");
-        System.out.println("      PALINDROME CHECKER");
-        System.out.println("      Version 1.0");
-        System.out.println("=================================");
+        // Hardcoded string
+        String word = "madam";
 
-        // Program continues to next use case
-        System.out.println("Application is ready...");
+        // Variable to store reversed string
+        String reversed = "";
+
+        // Reverse the string
+        for (int i = word.length() - 1; i >= 0; i--) {
+            reversed = reversed + word.charAt(i);
+        }
+
+        // Check palindrome condition
+        if (word.equals(reversed)) {
+            System.out.println("The word \"" + word + "\" is a Palindrome.");
+        } else {
+            System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
+        }
     }
 }
