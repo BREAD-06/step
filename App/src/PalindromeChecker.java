@@ -1,35 +1,49 @@
-class PalindromeCheckerApp {
+class PalindromeChecker {
 
-    public static void main(String[] args) {
+    // Public method to check palindrome
+    public boolean checkPalindrome(String word) {
 
-        String word = "A man a plan a canal Panama";
+        // Convert string to char array
+        char[] characters = new char[word.length()];
 
-        // Normalize string
-        word = word.toLowerCase();
-        word = word.replaceAll("\\s+", "");
-
-        boolean isPalindrome = true;
+        for (int i = 0; i < word.length(); i++) {
+            characters[i] = word.charAt(i);
+        }
 
         int start = 0;
-        int end = word.length() - 1;
+        int end = characters.length - 1;
 
         // Two-pointer comparison
         while (start < end) {
 
-            if (word.charAt(start) != word.charAt(end)) {
-                isPalindrome = false;
-                break;
+            if (characters[start] != characters[end]) {
+                return false;
             }
 
             start++;
             end--;
         }
 
-        // Print result
-        if (isPalindrome) {
-            System.out.println("The given string is a Palindrome (Ignoring case and spaces).");
+        return true;
+    }
+}
+
+
+class PalindromeCheckerApp {
+
+    public static void main(String[] args) {
+
+        String word = "madam";
+
+        // Create object of PalindromeChecker
+        PalindromeChecker checker = new PalindromeChecker();
+
+        boolean result = checker.checkPalindrome(word);
+
+        if (result) {
+            System.out.println("The word \"" + word + "\" is a Palindrome.");
         } else {
-            System.out.println("The given string is NOT a Palindrome.");
+            System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
         }
     }
 }
