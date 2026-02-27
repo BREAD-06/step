@@ -1,5 +1,4 @@
-import java.util.Stack;
-import java.util.Queue;
+import java.util.Deque;
 import java.util.LinkedList;
 
 class PalindromeCheckerApp {
@@ -7,30 +6,25 @@ class PalindromeCheckerApp {
     public static void main(String[] args) {
 
         // Hardcoded string
-        String word = "madam";
+        String word = "racecar";
 
-        // Create Stack and Queue
-        Stack<Character> stack = new Stack<>();
-        Queue<Character> queue = new LinkedList<>();
+        // Create Deque
+        Deque<Character> deque = new LinkedList<>();
 
-        // Insert characters into both data structures
+        // Insert characters into deque
         for (int i = 0; i < word.length(); i++) {
-
-            char ch = word.charAt(i);
-
-            stack.push(ch);     // LIFO
-            queue.add(ch);      // FIFO (enqueue)
+            deque.addLast(word.charAt(i));
         }
 
         boolean isPalindrome = true;
 
-        // Compare dequeue and pop
-        for (int i = 0; i < word.length(); i++) {
+        // Compare front and rear elements
+        while (deque.size() > 1) {
 
-            char fromStack = stack.pop();      // LIFO
-            char fromQueue = queue.remove();   // FIFO
+            char front = deque.removeFirst();
+            char rear = deque.removeLast();
 
-            if (fromStack != fromQueue) {
+            if (front != rear) {
                 isPalindrome = false;
                 break;
             }
