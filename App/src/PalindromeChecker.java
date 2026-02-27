@@ -1,4 +1,6 @@
 import java.util.Stack;
+import java.util.Queue;
+import java.util.LinkedList;
 
 class PalindromeCheckerApp {
 
@@ -7,28 +9,34 @@ class PalindromeCheckerApp {
         // Hardcoded string
         String word = "madam";
 
-        // Create stack
+        // Create Stack and Queue
         Stack<Character> stack = new Stack<>();
+        Queue<Character> queue = new LinkedList<>();
 
-        // Push characters into stack
+        // Insert characters into both data structures
         for (int i = 0; i < word.length(); i++) {
-            stack.push(word.charAt(i));
+
+            char ch = word.charAt(i);
+
+            stack.push(ch);     // LIFO
+            queue.add(ch);      // FIFO (enqueue)
         }
 
         boolean isPalindrome = true;
 
-        // Pop and compare
+        // Compare dequeue and pop
         for (int i = 0; i < word.length(); i++) {
 
-            char poppedChar = stack.pop();
+            char fromStack = stack.pop();      // LIFO
+            char fromQueue = queue.remove();   // FIFO
 
-            if (word.charAt(i) != poppedChar) {
+            if (fromStack != fromQueue) {
                 isPalindrome = false;
                 break;
             }
         }
 
-        // Print result
+        // Display result
         if (isPalindrome) {
             System.out.println("The word \"" + word + "\" is a Palindrome.");
         } else {
