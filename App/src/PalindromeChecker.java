@@ -1,14 +1,32 @@
-class PalindromeChecker {
+class PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        // Display Application Details
-        System.out.println("=================================");
-        System.out.println("      PALINDROME CHECKER");
-        System.out.println("      Version 1.0");
-        System.out.println("=================================");
+        String word = "madam";
 
-        // Program continues to next use case
-        System.out.println("Application is ready...");
+        boolean result = isPalindrome(word, 0, word.length() - 1);
+
+        if (result) {
+            System.out.println("The word \"" + word + "\" is a Palindrome.");
+        } else {
+            System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
+        }
+    }
+
+    // Recursive method
+    public static boolean isPalindrome(String word, int start, int end) {
+
+        // Base condition
+        if (start >= end) {
+            return true;
+        }
+
+        // If characters don't match
+        if (word.charAt(start) != word.charAt(end)) {
+            return false;
+        }
+
+        // Recursive call
+        return isPalindrome(word, start + 1, end - 1);
     }
 }
