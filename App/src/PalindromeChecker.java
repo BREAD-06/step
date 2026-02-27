@@ -2,22 +2,34 @@ class PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        // Hardcoded string
-        String word = "madam";
+        String word = "level";
+        char[] characters = new char[word.length()];
 
-        // Variable to store reversed string
-        String reversed = "";
-
-        // Reverse the string
-        for (int i = word.length() - 1; i >= 0; i--) {
-            reversed = reversed + word.charAt(i);
+        for (int i = 0; i < word.length(); i++)
+        {
+            characters[i] = word.charAt(i);
         }
 
-        // Check palindrome condition
-        if (word.equals(reversed)) {
+        int start = 0;
+        int end = characters.length - 1;
+        boolean ispalindrome = true;
+
+        while (start < end) {
+            if (characters[start] != characters[end]) {
+                ispalindrome = false;
+                break;
+            }
+
+            start++;
+            end--;
+        }
+
+        if (ispalindrome) {
             System.out.println("The word \"" + word + "\" is a Palindrome.");
         } else {
             System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
         }
+
+
     }
 }
