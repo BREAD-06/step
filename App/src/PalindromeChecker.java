@@ -1,14 +1,35 @@
-class PalindromeChecker {
+class PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        // Display Application Details
-        System.out.println("=================================");
-        System.out.println("      PALINDROME CHECKER");
-        System.out.println("      Version 1.0");
-        System.out.println("=================================");
+        String word = "A man a plan a canal Panama";
 
-        // Program continues to next use case
-        System.out.println("Application is ready...");
+        // Normalize string
+        word = word.toLowerCase();
+        word = word.replaceAll("\\s+", "");
+
+        boolean isPalindrome = true;
+
+        int start = 0;
+        int end = word.length() - 1;
+
+        // Two-pointer comparison
+        while (start < end) {
+
+            if (word.charAt(start) != word.charAt(end)) {
+                isPalindrome = false;
+                break;
+            }
+
+            start++;
+            end--;
+        }
+
+        // Print result
+        if (isPalindrome) {
+            System.out.println("The given string is a Palindrome (Ignoring case and spaces).");
+        } else {
+            System.out.println("The given string is NOT a Palindrome.");
+        }
     }
 }
